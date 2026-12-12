@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistema de gestión administrativa – Innova Las Bambas</title>
+<style>
+:root{--bg:#eef0ec;--ink:#1f2933;--mut:#5b6670;--card:#fff;--line:#d3d8d0;--amb:#9a6b00;--grn:#2a7048;--red:#a93a2a;--blu:#2a5a8c;--nav:#1f2933;--navt:#f3f4f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15191d;--ink:#e8ebe6;--mut:#9aa5ae;--card:#20262c;--line:#38414a;--amb:#e2b13a;--grn:#62b585;--red:#e58472;--blu:#82aedb;--nav:#0d1013;--navt:#e8ebe6}}
+:root[data-theme="dark"]{--bg:#15191d;--ink:#e8ebe6;--mut:#9aa5ae;--card:#20262c;--line:#38414a;--amb:#e2b13a;--grn:#62b585;--red:#e58472;--blu:#82aedb;--nav:#0d1013;--navt:#e8ebe6}
+html{color-scheme:light dark}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+header{background:var(--nav);color:var(--navt);padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{font-size:17px;margin:0}header small{opacity:.75;display:block;font-size:12px}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 9px;max-width:100%}
+header select{background:var(--bg);color:var(--ink)}
+nav{display:flex;gap:2px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);padding:0 10px}
+nav button{border:0;background:none;color:var(--mut);font:inherit;font-weight:600;font-size:13.5px;padding:11px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button[aria-current=true]{color:var(--ink);border-color:var(--amb)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blu);outline-offset:1px}
+main{max-width:1100px;margin:auto;padding:16px 16px 40px}
+h2{font-size:18px;margin:0 0 4px}h3{font-size:14px;color:var(--mut);margin:18px 0 6px}
+.aviso{border-left:5px solid var(--amb);background:var(--card);padding:8px 12px;border-radius:6px;font-size:13px;color:var(--mut);margin:8px 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:8px 12px}
+.kpi.bad{border-left-color:var(--red)}.kpi.warn{border-left-color:var(--amb)}.kpi.ok{border-left-color:var(--grn)}
+.kpi b{font-size:26px;display:block;line-height:1.15}.kpi span{font-size:12.5px;color:var(--mut)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--mut);font-weight:600;white-space:nowrap}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:var(--grn);background:color-mix(in srgb,var(--grn) 16%,transparent)}.warn{color:var(--amb);background:color-mix(in srgb,var(--amb) 18%,transparent)}.bad{color:var(--red);background:color-mix(in srgb,var(--red) 16%,transparent)}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:7px;padding:6px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.btn.s{background:none;color:var(--ink);border-color:var(--line);padding:3px 8px;font-size:12px;margin:1px}
+.btn.d{color:var(--red);border-color:var(--red)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 12px}
+.form label{font-size:12.5px;color:var(--mut);display:block;margin-bottom:2px}.form input,.form select{width:100%}
+.form .ac{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.msg{position:sticky;bottom:8px;background:var(--grn);color:#fff;padding:8px 12px;border-radius:8px;margin-top:10px;font-size:13px}
+.bars{display:flex;gap:10px;align-items:flex-end;height:110px;border-bottom:1px solid var(--line);margin:8px 0 2px}
+.bars div{flex:1;text-align:center;font-size:12px}.bars i{display:block;border-radius:5px 5px 0 0;min-height:3px;margin-top:3px}
+.lb{display:flex;gap:10px;font-size:12px;color:var(--mut)}.lb span{flex:1;text-align:center}
+textarea{width:100%;min-height:120px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;align-items:center}
+</style></head><body>
+<header><div><h1>Sistema de gestión administrativa</h1><small>Transportes Tours Innova Las Bambas S.A.C. · prototipo del proyecto de innovación</small></div>
+<label style="font-size:12.5px">Rol: <select id="rol" aria-label="Rol"></select></label></header>
+<nav id="nav" aria-label="Módulos"></nav><main id="main"></main>
+<script>
+const $=s=>document.querySelector(s),LS='innova_sgi_v1',P={reg:2,aviso:7,alerta:3,cobro:15};
+const H=new Date();H.setHours(0,0,0,0);
+const f2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+f2(d.getMonth()+1)+'-'+f2(d.getDate());
+const add=n=>{const d=new Date(H);d.setDate(d.getDate()+n);return iso(d)},T=add(0);
+const dd=s=>new Date(s+'T00:00:00'),dias=s=>Math.round((dd(s)-H)/864e5),fd=s=>s?dd(s).toLocaleDateString('es-PE'):'—';
+const m$=n=>'S/ '+(+n).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ROLES=['Gerente general','Administración y documentos','Cobranzas y pagos','Operaciones y servicios'];
+const TIPOS=['Transporte de personal','Turismo','Carga ligera'];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S,rol=ROLES[0],tab='tab',editing=null,delId=null,msg='',csv='';
+function sample(){const cl=['Cliente A','Cliente B','Cliente C','Cliente D'].map(x=>x+' (ejemplo)'),r=['Challhuahuacho – Cusco','Challhuahuacho – Abancay','Challhuahuacho – Cotabambas'];
+const sv=[],cp=[],cb=[];for(let i=1;i<=12;i++){sv.push({id:'SRV-'+String(i).padStart(3,'0'),fecha:add(-30+i*2),cliente:cl[i%4],tipo:TIPOS[i%3],ruta:r[i%3],unidad:'EJ'+(1+i%3)+'-10'+(i%5),monto:900+75*i,estado:i<=10?'Completado':i==11?'En curso':'Programado',origen:i%6?'App':'Manual'})}
+for(let i=1;i<=10;i++){const s=sv[i-1],em=add(-28+i*2);cp.push({id:'CMP-'+String(i).padStart(3,'0'),tipo:'Factura',numero:'F001-'+(1000+i),emision:em,servicio:s.id,monto:s.monto,registro:add(-28+i*2+(i%4?1:4))});
+cb.push({id:'COB-'+String(i).padStart(3,'0'),comprobante:cp[i-1].id,cliente:s.cliente,monto:s.monto,venc:add(-28+i*2+P.cobro),cobrado:i<=4?s.monto:i==5?s.monto/2:0,gestion:i>=5&&i<=8?add(-8):''})}
+return{servicios:sv,comprobantes:cp,cobranzas:cb,
+pagos:[['Proveedor de combustible',1850,-7,-7],['Taller mecánico',1200,-4,0],['Conductor A',950,-1,-1],['Proveedor de llantas',2100,2,0],['Conductor B',950,6,0],['Proveedor de seguros',780,18,0]].map((x,i)=>({id:'PAG-00'+(i+1),beneficiario:x[0]+' (ejemplo)',concepto:'Pago programado',monto:x[1],programada:add(x[2]),aprobado:'Gerente general',pagado:x[3]?add(x[3]):''})),
+obligaciones:[['Declaración mensual de impuestos',-14,-15],['Pago de planilla',-2,-1],['Renovación de licencia de funcionamiento',13,0],['Declaración mensual de impuestos',16,0],['Informe anual',28,0]].map((x,i)=>({id:'OBL-00'+(i+1),obligacion:x[0]+' (ejemplo)',responsable:'Cobranzas y pagos',venc:add(x[1]),cumplida:x[2]?add(x[2]):''})),
+documentos:[['Unidad','EJ1-101','SOAT',120],['Unidad','EJ1-101','Revisión técnica',3],['Unidad','EJ2-102','SOAT',-4],['Unidad','EJ3-103','Revisión técnica',74],['Conductor','Conductor A (ejemplo)','Licencia de conducir',28],['Conductor','Conductor B (ejemplo)','Licencia de conducir',180]].map((x,i)=>({id:'DOC-00'+(i+1),tipo:x[0],sujeto:x[1],documento:x[2],venc:add(x[3])})),
+funciones:[['Programar y registrar servicios; cotizaciones y contratos',ROLES[3],'Gerente general','Cada servicio'],['Emitir y registrar comprobantes electrónicos',ROLES[1],'Cobranzas y pagos','Cada servicio'],['Archivar documentos físicos y digitales',ROLES[1],'Gerente general','Semanal'],['Mantener documentos de vehículos y conductores al día',ROLES[3],ROLES[1],'Mensual'],['Seguimiento de cobranzas',ROLES[2],'Gerente general','Semanal'],['Preparar pagos a proveedores y conductores',ROLES[2],'Gerente general (aprueba)','Según calendario'],['Mantener el calendario de obligaciones',ROLES[2],'Contador o asesor, si lo hay','Semanal'],['Revisar el cierre mensual e indicadores','Gerente general','Todos los roles','Mensual']].map((x,i)=>({id:'FUN-00'+(i+1),funcion:x[0],responsable:x[1],revision:x[2],frecuencia:x[3]})),
+tiempos:[{id:'T1',documento:'Facturas emitidas en los últimos 2 meses',minutos:10,ubicado:'Sí'},{id:'T2',documento:'Facturas recibidas en los últimos 2 meses',minutos:15,ubicado:'Sí'},{id:'T3',documento:'Libro de reclamos',minutos:0,ubicado:'No'},{id:'T4',documento:'Comprobante de pago',minutos:2,ubicado:'Sí'}],
+horas:[{id:'H1',periodo:'Diagnóstico 17/10/2026',horas:18}],alertas:{},ejemplo:true}}
+function load(){try{const t=localStorage.getItem(LS);if(t)return JSON.parse(t)}catch(e){}return sample()}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){msg='No se pudo guardar en este navegador; haga una copia de seguridad.'}}
+const st={cob:c=>c.monto-c.cobrado<=0?'Cobrada':dias(c.venc)<0?'Vencida':dias(c.venc)<=P.aviso?'Por vencer':'Al día',
+pag:p=>p.pagado?'Pagado':dias(p.programada)<0?'Atrasado':dias(p.programada)<=P.aviso?'Próximo':'Programado',
+obl:o=>o.cumplida?(o.cumplida<=o.venc?'Cumplida':'Cumplida con retraso'):dias(o.venc)<0?'Vencida':dias(o.venc)<=P.aviso?'Por vencer':'Vigente',
+doc:d=>dias(d.venc)<0?'Vencido':dias(d.venc)<=P.aviso?'Por vencer':'Vigente'};
+const cls=e=>['Vencida','Atrasado','Vencido'].includes(e)?'bad':['Por vencer','Próximo','Cumplida con retraso','En curso'].includes(e)?'warn':'ok';
+const tag=e=>`<span class="tag ${cls(e)}">${e}</span>`;
+const sel=(a)=>a;
+const E={
+servicios:{n:'Servicios',p:'SRV',f:[['fecha','Fecha','date'],['cliente','Cliente','text'],['tipo','Tipo de servicio','sel',TIPOS],['ruta','Ruta','text'],['unidad','Unidad (placa)','text'],['monto','Monto (S/)','num'],['estado','Estado','sel',['Programado','En curso','Completado','Cancelado']],['origen','Registrado en','sel',['App','Manual']]],c:['id','fecha','cliente','ruta','monto','estado'],r:['Gerente general','Operaciones y servicios'],ac:[]},
+comprobantes:{n:'Comprobantes',p:'CMP',f:[['tipo','Tipo','sel',['Factura','Boleta']],['numero','Número','text'],['emision','Fecha de emisión','date'],['servicio','Servicio','ref','servicios'],['monto','Monto (S/)','num'],['registro','Fecha de registro','date']],c:['id','tipo','numero','emision','servicio','monto'],r:['Gerente general','Administración y documentos'],ac:[]},
+cobranzas:{n:'Cobranzas',p:'COB',f:[['comprobante','Comprobante','ref','comprobantes'],['cliente','Cliente','text'],['monto','Monto (S/)','num'],['venc','Vence','date'],['cobrado','Cobrado (S/)','num'],['gestion','Última gestión','date']],c:['id','cliente','monto','cobrado','venc','gestion'],calc:st.cob,r:['Gerente general','Cobranzas y pagos'],ac:[['Gestión hoy',c=>{c.gestion=T}],['Cobrada',c=>{c.cobrado=c.monto}]]},
+pagos:{n:'Pagos',p:'PAG',f:[['beneficiario','Beneficiario','text'],['concepto','Concepto','text'],['monto','Monto (S/)','num'],['programada','Fecha programada','date'],['aprobado','Aprobado por','sel',ROLES],['pagado','Fecha de pago','date']],c:['id','beneficiario','concepto','monto','programada','pagado'],calc:st.pag,r:['Gerente general','Cobranzas y pagos'],ac:[['Pagar hoy',p=>{p.pagado=T;p.aprobado=p.aprobado||'Gerente general'}]]},
+obligaciones:{n:'Obligaciones',p:'OBL',f:[['obligacion','Obligación','text'],['responsable','Responsable','sel',ROLES],['venc','Vence','date'],['cumplida','Fecha de cumplimiento','date']],c:['id','obligacion','responsable','venc','cumplida'],calc:st.obl,r:['Gerente general','Cobranzas y pagos','Administración y documentos'],ac:[['Cumplida hoy',o=>{o.cumplida=T}]]},
+documentos:{n:'Vehículos y conductores',p:'DOC',f:[['tipo','Tipo','sel',['Unidad','Conductor']],['sujeto','Unidad o conductor','text'],['documento','Documento','text'],['venc','Vence','date']],c:['id','tipo','sujeto','documento','venc'],calc:st.doc,r:['Gerente general','Administración y documentos','Operaciones y servicios'],ac:[]},
+funciones:{n:'Funciones',p:'FUN',f:[['funcion','Función','text'],['responsable','Responsable (rol)','sel',ROLES],['revision','Revisión o apoyo','text'],['frecuencia','Frecuencia','text']],c:['id','funcion','responsable','revision','frecuencia'],r:['Gerente general'],ac:[]}};
+const num=['monto','cobrado','minutos','horas'];
+function cell(k,v,row){if(['monto','cobrado'].includes(k))return `<td class="n">${m$(v)}</td>`;if(/venc|fecha|emision|programada|pagado|gestion|cumplida|registro/.test(k))return `<td>${fd(v)}</td>`;return `<td>${esc(v)}</td>`}
+function alertas(){const a=[];const push=(t,id,tx,e)=>{if(cls(e)!='ok')a.push({k:t+':'+id+':'+e,t,tx,e})};
+S.cobranzas.forEach(c=>push('Cobranza',c.id,`${c.cliente}: saldo ${m$(c.monto-c.cobrado)}, vence ${fd(c.venc)}`,st.cob(c)));
+S.pagos.forEach(p=>push('Pago',p.id,`${p.beneficiario}: ${m$(p.monto)}, programado ${fd(p.programada)}`,st.pag(p)));
+S.obligaciones.forEach(o=>{if(!o.cumplida)push('Obligación',o.id,`${o.obligacion}, vence ${fd(o.venc)}`,st.obl(o))});
+S.documentos.forEach(d=>push('Documento',d.id,`${d.sujeto}: ${d.documento}, vence ${fd(d.venc)}`,st.doc(d)));
+a.forEach(x=>{if(!S.alertas[x.k])S.alertas[x.k]={v:T,a:''}});return a}
+function ind(){const pc=(a,b)=>b?a/b*100:0,fx=n=>n.toFixed(1).replace('.',',');
+const cp=S.comprobantes,pend=S.cobranzas.filter(c=>c.monto-c.cobrado>0),venc=S.obligaciones.filter(o=>dias(o.venc)<=0),loc=S.tiempos.filter(t=>t.ubicado=='Sí'),al=Object.values(S.alertas);
+const h=S.horas.length?S.horas.reduce((s,x)=>s+ +x.horas,0)/S.horas.length:0;
+return[['Comprobantes registrados en plazo',fx(pc(cp.filter(c=>(dd(c.registro)-dd(c.emision))/864e5<=P.reg).length,cp.length))+' %','—'],
+['Tiempo promedio de ubicación de documentos',loc.length?fx(loc.reduce((s,t)=>s+ +t.minutos,0)/loc.length)+' min':'—','9,0 min'],
+['Cobranzas gestionadas',fx(pc(pend.filter(c=>c.gestion).length,pend.length))+' %','—'],
+['Obligaciones atendidas en plazo',fx(pc(venc.filter(o=>o.cumplida&&o.cumplida<=o.venc).length,venc.length))+' %','—'],
+['Funciones con responsable',fx(pc(S.funciones.filter(f=>f.responsable).length,S.funciones.length))+' %','0,0 %'],
+['Horas administrativas del gerente por semana',fx(h)+' h','18,0 h'],
+['Uso del sistema (servicios registrados en la app)',fx(pc(S.servicios.filter(s=>s.origen=='App').length,S.servicios.length))+' %','—'],
+['Alertas atendidas a tiempo',fx(pc(al.filter(x=>x.a&&(dd(x.a)-dd(x.v))/864e5<=P.alerta).length,al.length))+' %','—']]}
+function vTab(){const A=alertas(),sum=(l)=>l.reduce((s,c)=>s+c.monto-c.cobrado,0);
+const cb=S.cobranzas,ve=cb.filter(c=>st.cob(c)=='Vencida'),pv=cb.filter(c=>st.cob(c)=='Por vencer'),pa=S.pagos.filter(p=>st.pag(p)=='Atrasado'),dv=S.documentos.filter(d=>st.doc(d)!='Vigente');
+const bars=[['Cobrada','ok'],['Al día','ok'],['Por vencer','warn'],['Vencida','bad']].map(([e,c])=>[e,cb.filter(x=>st.cob(x)==e).length,c]),mx=Math.max(1,...bars.map(b=>b[1]));
+return`<h2>Tablero</h2>${S.ejemplo?'<div class="aviso"><b>Datos de ejemplo ficticios.</b> Use la pestaña Datos para empezar con datos propios. El diagnóstico del 17/10/2026 sí es real.</div>':''}
+<div class="kpis"><div class="kpi ${ve.length?'bad':'ok'}"><b>${ve.length}</b><span>Cobranzas vencidas · ${m$(sum(ve))}</span></div><div class="kpi ${pv.length?'warn':'ok'}"><b>${pv.length}</b><span>Cobranzas por vencer · ${m$(sum(pv))}</span></div><div class="kpi ${pa.length?'bad':'ok'}"><b>${pa.length}</b><span>Pagos atrasados</span></div><div class="kpi ${dv.length?'warn':'ok'}"><b>${dv.length}</b><span>Documentos por vencer o vencidos</span></div><div class="kpi ${A.length?'warn':'ok'}"><b>${A.length}</b><span>Alertas activas</span></div></div>
+<h3>Cobranzas por estado</h3><div class="bars">${bars.map(b=>`<div>${b[1]}<i style="height:${b[1]/mx*80}px;background:var(--${b[2]=='ok'?'grn':b[2]=='warn'?'amb':'red'})"></i></div>`).join('')}</div><div class="lb">${bars.map(b=>`<span>${b[0]}</span>`).join('')}</div>
+<h3>Indicadores de gestión</h3><div class="tw"><table><thead><tr><th>Indicador</th><th>Valor actual</th><th>Línea base (diagnóstico)</th></tr></thead><tbody>${ind().map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')}</tbody></table></div>`}
+function vEnt(k){const e=E[k],rows=S[k],calc=e.calc;
+let h=`<h2>${e.n}</h2><div class="row"><button class="btn" data-new>Nuevo registro</button></div>`;
+if(editing&&editing.k==k){const r=editing.r;h+=`<form class="form" id="frm">${e.f.map(([key,lb,t,o])=>{const v=r[key]??'';let c;
+if(t=='sel')c=`<select name="${key}">${o.map(x=>`<option${x==v?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
+else if(t=='ref')c=`<select name="${key}">${S[o].map(x=>`<option${x.id==v?' selected':''}>${x.id}</option>`).join('')}</select>`;
+else c=`<input name="${key}" type="${t=='num'?'number':t=='date'?'date':'text'}" value="${esc(v)}" ${t=='num'?'min="0" step="0.01"':''}>`;
+return`<div><label>${lb}</label>${c}</div>`}).join('')}<div class="ac"><button class="btn">Guardar</button><button type="button" class="btn s" data-cancel>Cancelar</button></div></form>`}
+h+=`<div class="tw"><table><thead><tr>${e.c.map(c=>`<th>${c=='id'?'Código':(e.f.find(f=>f[0]==c)||[0,c])[1]}</th>`).join('')}${k=='cobranzas'?'<th>Saldo</th>':''}${calc?'<th>Estado</th>':''}<th></th></tr></thead><tbody>`;
+h+=rows.map(r=>`<tr>${e.c.map(c=>cell(c,r[c])).join('')}${k=='cobranzas'?`<td class="n">${m$(r.monto-r.cobrado)}</td>`:''}${calc?`<td>${tag(calc(r))}</td>`:''}<td style="white-space:nowrap">${e.ac.map((a,i)=>`<button class="btn s" data-ac="${k}|${r.id}|${i}">${a[0]}</button>`).join('')}<button class="btn s" data-ed="${k}|${r.id}">Editar</button>${delId==r.id?`<button class="btn s d" data-del="${k}|${r.id}">Sí, eliminar</button><button class="btn s" data-nodel>No</button>`:`<button class="btn s d" data-ask="${r.id}">Eliminar</button>`}</td></tr>`).join('')||`<tr><td colspan="9">Sin registros.</td></tr>`;
+return h+'</tbody></table></div>'}
+function vAle(){const A=alertas();return`<h2>Alertas</h2><p style="color:var(--mut);margin:0 0 8px">Se generan solas con las fechas de cobranzas, pagos, obligaciones y documentos (aviso ${P.aviso} días antes). No se envían por correo ni por WhatsApp: se ven aquí.</p><div class="tw"><table><thead><tr><th>Tipo</th><th>Detalle</th><th>Estado</th><th>Desde</th><th></th></tr></thead><tbody>${A.map(a=>{const l=S.alertas[a.k];return`<tr><td>${a.t}</td><td>${esc(a.tx)}</td><td>${tag(a.e)}</td><td>${fd(l.v)}</td><td>${l.a?'<span class="tag ok">Atendida '+fd(l.a)+'</span>':`<button class="btn s" data-at="${esc(a.k)}">Marcar atendida</button>`}</td></tr>`}).join('')||'<tr><td colspan="5">Sin alertas.</td></tr>'}</tbody></table></div>`}
+function vDia(){const lc=[['Cada función administrativa tiene un responsable definido','No','Sí'],['Existen formatos para registrar servicios, comprobantes, pagos y cobranzas','No',''],['Los documentos siguen un orden fijo de archivo','No',''],['Existe un registro único de comprobantes y cobranzas','Sí',''],['Hay un calendario de obligaciones con recordatorios','Sí',''],['Se realiza una revisión periódica de pendientes','Sí','']];
+return`<h2>Diagnóstico inicial (17 de octubre de 2026)</h2><div class="aviso">Datos reales del diagnóstico del proyecto (anexos B y C del informe). Son la línea base para medir el efecto del sistema.</div>
+<h3>Ficha de diagnóstico</h3><div class="tw"><table><tbody>${[['Facturas','Electrónicas; elaboradas por un contador junior en la ciudad de Arequipa'],['Comprobantes registrados dentro del plazo','10'],['Cobranzas pendientes sin seguimiento','4'],['Pagos','2 programados y 2 atrasados'],['Horas semanales del gerente en tareas administrativas','18'],['Dificultad principal','Personal con conocimiento y poca disponibilidad del contador']].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
+<h3>Lista de cotejo</h3><div class="tw"><table><thead><tr><th>Aspecto observado</th><th>Cumple</th></tr></thead><tbody>${lc.map(r=>`<tr><td>${r[0]}</td><td>${tag(r[1]=='Sí'?'Vigente':'Vencido').replace('Vigente','Sí').replace('Vencido','No')}</td></tr>`).join('')}</tbody></table></div>
+<h3>Entrevista al gerente (resumen)</h3><p style="margin:0">Registra en cuadernos, apuntes a mano y Excel; guarda documentos en un espacio del escritorio y en la sede de Arequipa; coordina con el contador cada 2 o 3 días; cuenta con computadora con internet y programas de Microsoft.</p>
+<h3>Prueba de localización de documentos</h3><div class="tw"><table><thead><tr><th>Documento solicitado</th><th>Minutos</th><th>Ubicado</th></tr></thead><tbody>${S.tiempos.map(t=>`<tr><td>${esc(t.documento)}</td><td class="n">${t.minutos}</td><td>${t.ubicado}</td></tr>`).join('')}</tbody></table></div>
+<h3>Registro de horas del gerente</h3><div class="tw"><table><thead><tr><th>Periodo</th><th>Horas por semana</th></tr></thead><tbody>${S.horas.map(t=>`<tr><td>${esc(t.periodo)}</td><td class="n">${t.horas}</td></tr>`).join('')}</tbody></table></div>
+<form class="form" id="fh"><div><label>Periodo</label><input name="periodo" placeholder="Ej.: Semana 1 de uso"></div><div><label>Horas por semana</label><input name="horas" type="number" min="0" step="0.5"></div><div class="ac"><button class="btn">Agregar registro de horas</button></div></form>`}
+function vDat(){return`<h2>Datos y copia de seguridad</h2><div class="aviso">Los datos se guardan <b>solo en este navegador y en este dispositivo</b> (almacenamiento local). Si borra los datos del navegador o cambia de equipo, se pierden. Haga una copia de seguridad cada semana. Las páginas no tienen contraseña ni cuentas: no cargue datos sensibles de clientes sin una protección adicional.</div>
+<div class="row"><button class="btn" data-bk>Generar copia (JSON)</button><button class="btn s" data-dl>Descargar archivo</button><button class="btn s" data-rs>Restaurar desde el texto</button></div>
+<div class="row"><select id="ex">${Object.keys(E).map(k=>`<option value="${k}">${E[k].n}</option>`).join('')}</select><button class="btn s" data-csv>Generar CSV de la tabla</button></div>
+<textarea id="tx" aria-label="Copia de seguridad o CSV" placeholder="Aquí aparece la copia. Para restaurar, pegue aquí una copia JSON y pulse Restaurar.">${esc(csv)}</textarea>
+<h3>Empezar</h3><div class="row"><button class="btn s" data-ej>Cargar datos de ejemplo</button><button class="btn s d" data-vac>Empezar con datos vacíos</button></div>`}
+const V={tab:vTab,ale:vAle,dia:vDia,dat:vDat};
+const NAV=[['tab','Tablero'],...Object.keys(E).map(k=>[k,E[k].n]),['ale','Alertas'],['dia','Diagnóstico'],['dat','Datos']];
+function allowed(k){return !E[k]||E[k].r.includes(rol)}
+function render(){if(!allowed(tab))tab='tab';$('#nav').innerHTML=NAV.filter(n=>allowed(n[0])).map(n=>`<button data-t="${n[0]}" ${n[0]==tab?'aria-current="true"':''}>${n[1]}</button>`).join('');
+$('#main').innerHTML=(V[tab]?V[tab]():vEnt(tab))+(msg?`<div class="msg" role="status">${esc(msg)}</div>`:'');msg='';bind()}
+function mkid(k){const p=E[k].p,m=Math.max(0,...S[k].map(r=>+r.id.split('-')[1]||0));return p+'-'+String(m+1).padStart(3,'0')}
+function bind(){const q=(s,f)=>document.querySelectorAll(s).forEach(f),by=(k,id)=>S[k].find(r=>r.id==id);
+q('[data-t]',b=>b.onclick=()=>{tab=b.dataset.t;editing=null;delId=null;csv='';render()});
+q('[data-new]',b=>b.onclick=()=>{const r={};E[tab].f.forEach(([k,,t,o])=>{r[k]=t=='sel'?o[0]:t=='ref'?(S[o][0]||{}).id||'':t=='date'?T:''});if(tab=='servicios')r.origen='App';editing={k:tab,r,nuevo:1};render()});
+q('[data-cancel]',b=>b.onclick=()=>{editing=null;render()});
+q('[data-ed]',b=>b.onclick=()=>{const[k,id]=b.dataset.ed.split('|');editing={k,r:{...by(k,id)},id};render()});
+q('[data-ask]',b=>b.onclick=()=>{delId=b.dataset.ask;render()});q('[data-nodel]',b=>b.onclick=()=>{delId=null;render()});
+q('[data-del]',b=>b.onclick=()=>{const[k,id]=b.dataset.del.split('|');S[k]=S[k].filter(r=>r.id!=id);delId=null;S.ejemplo=false;save();msg='Registro eliminado.';render()});
+q('[data-ac]',b=>b.onclick=()=>{const[k,id,i]=b.dataset.ac.split('|');E[k].ac[+i][1](by(k,id));save();msg='Registro actualizado.';render()});
+const fr=document.getElementById('frm');if(fr)fr.onsubmit=ev=>{ev.preventDefault();const k=editing.k,e=E[k],d=new FormData(fr),r={};
+for(const[key,lb,t]of e.f){let v=d.get(key);if(t=='num'){v=parseFloat(v);if(!(v>=0)){msg='Revise el campo “'+lb+'”: debe ser un número mayor o igual que cero.';return render()}}else if(t!='date'&&!String(v).trim()){msg='Complete el campo “'+lb+'”.';return render()}r[key]=v}
+if(editing.nuevo){r.id=mkid(k);S[k].push(r);
+if(k=='servicios'){r.origen='App'}
+if(k=='comprobantes'){const s=S.servicios.find(x=>x.id==r.servicio),dt=dd(r.emision);dt.setDate(dt.getDate()+P.cobro);S.cobranzas.push({id:mkid('cobranzas'),comprobante:r.id,cliente:s?s.cliente:'',monto:r.monto,venc:iso(dt),cobrado:0,gestion:''});msg='Comprobante guardado y cobranza creada.'}
+else msg='Registro guardado.'}else{Object.assign(S[k].find(x=>x.id==editing.id),r);msg='Cambios guardados.'}
+S.ejemplo=false;editing=null;save();render()};
+const fh=document.getElementById('fh');if(fh)fh.onsubmit=ev=>{ev.preventDefault();const d=new FormData(fh),h=parseFloat(d.get('horas'));if(!d.get('periodo').trim()||!(h>=0)){msg='Complete el periodo y las horas.';return render()}S.horas.push({id:'H'+(S.horas.length+1),periodo:d.get('periodo'),horas:h});save();msg='Registro de horas agregado.';render()};
+q('[data-at]',b=>b.onclick=()=>{S.alertas[b.dataset.at].a=T;save();msg='Alerta marcada como atendida.';render()});
+q('[data-bk]',b=>b.onclick=()=>{csv=JSON.stringify(S,null,1);msg='Copia generada: cópiela o descárguela.';render()});
+q('[data-dl]',b=>b.onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='copia_sistema_innova_'+T+'.json';a.click()}catch(e){msg='No se pudo descargar; use el texto de la copia.'}render()});
+q('[data-rs]',b=>b.onclick=()=>{try{const o=JSON.parse($('#tx').value);if(!o.servicios||!o.cobranzas)throw 0;S=o;save();csv='';msg='Copia restaurada.'}catch(e){msg='El texto no es una copia válida.'}render()});
+q('[data-csv]',b=>b.onclick=()=>{const k=$('#ex').value,e=E[k],cols=['id',...e.f.map(f=>f[0])];csv=[cols.join(','),...S[k].map(r=>cols.map(c=>'"'+String(r[c]??'').replace(/"/g,'""')+'"').join(','))].join('\n');render()});
+q('[data-ej]',b=>b.onclick=()=>{S=sample();save();msg='Datos de ejemplo cargados.';render()});
+q('[data-vac]',b=>b.onclick=()=>{const s=sample();S={servicios:[],comprobantes:[],cobranzas:[],pagos:[],obligaciones:[],documentos:[],funciones:s.funciones,tiempos:s.tiempos,horas:s.horas,alertas:{},ejemplo:false};save();msg='Sistema vacío: ya puede registrar sus propios datos.';render()});}
+S=load();$('#rol').innerHTML=ROLES.map(r=>`<option>${r}</option>`).join('');$('#rol').onchange=e=>{rol=e.target.value;editing=null;render()};render();
+</script></body></html>
